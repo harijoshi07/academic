@@ -3,13 +3,18 @@ import { pageMetadata } from '@/seo'
 import Link from 'next/link'
 
 export const metadata = pageMetadata(
-  `Software — ${content.personal.name}`,
-  'Academic systems, production mapping work, and shipped Android apps.',
+  `Software | ${content.personal.name}`,
+  'Production mobile work on payments and maps, shipped Android apps, and two undergraduate systems.',
   '/software',
 )
 
+const productionIds: { id: string; meta: string }[] = [
+  { id: 'remittance-security', meta: 'Swift Technology · Jul 2026–Present' },
+  { id: 'kotlin-migration', meta: 'Kathmandu Living Labs · Apr 2025–Apr 2026' },
+]
+
 const academicIds: { id: string; meta: string; writeup?: string }[] = [
-  { id: 'autonomous-uav', meta: 'Major project · 2025', writeup: '/software/uav' },
+  { id: 'autonomous-uav', meta: 'Final-year project · 2025', writeup: '/software/uav' },
   { id: 'public-transport-assistant', meta: 'Minor project · 2024', writeup: '/software/transit' },
 ]
 
@@ -41,7 +46,10 @@ export default function SoftwarePage() {
     const project = projects.find((item) => item.id === id)
     return project ? [{ project, meta, writeup }] : []
   })
-  const baato = projects.find((item) => item.id === 'baato-maps')
+  const production = productionIds.flatMap(({ id, meta }) => {
+    const project = projects.find((item) => item.id === id)
+    return project ? [{ project, meta }] : []
+  })
 
   return (
     <>
@@ -50,14 +58,69 @@ export default function SoftwarePage() {
           <p className="eyebrow">Software</p>
           <h1 className="page-title">Systems and software</h1>
           <p className="page-deck">
-            The two academic systems are written up on the research record. This page is the code, the production map work, and the apps.
+            Production work first, then the apps I have published, then two undergraduate systems.
           </p>
         </div>
       </header>
 
       <section className="section">
         <div className="site-shell section-grid">
-          <h2 className="section-label">Academic systems</h2>
+          <h2 className="section-label">Production</h2>
+          <div>
+            <div className="record-list">
+              {production.map(({ project, meta }) => (
+                <article key={project.id} className="record">
+                  <div className="record-meta">{meta}</div>
+                  <div>
+                    <h3 className="record-title">{project.title}</h3>
+                    <p className="record-copy">{project.description}</p>
+                    <p className="record-copy">{project.systemsFocus}</p>
+                    {project.links.length > 0 && (
+                      <div className="link-row">
+                        {project.links.map((link) => (
+                          <a key={link.href} className="text-link" href={link.href} target="_blank" rel="noopener noreferrer">
+                            {link.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="site-shell section-grid">
+          <h2 className="section-label">Apps</h2>
+          <div>
+            <div className="record-list">
+              {apps.map((app) => (
+                <article key={app.title} className="record">
+                  <div className="record-meta">{app.year}</div>
+                  <div>
+                    <h3 className="record-title">{app.title}</h3>
+                    <p className="record-copy">{app.stack}</p>
+                    <p className="record-copy">{app.copy}</p>
+                    <div className="link-row">
+                      {app.links.map((link) => (
+                        <a key={link.href} className="text-link" href={link.href} target="_blank" rel="noopener noreferrer">
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="site-shell section-grid">
+          <h2 className="section-label">Undergraduate systems</h2>
           <div>
             <div className="record-list">
               {academic.map(({ project, meta, writeup }) => (
@@ -87,59 +150,6 @@ export default function SoftwarePage() {
         </div>
       </section>
 
-      {baato && (
-        <section className="section">
-          <div className="site-shell section-grid">
-            <h2 className="section-label">Production</h2>
-            <div>
-              <article className="record">
-                <div className="record-meta">Kathmandu Living Labs · 2025–2026</div>
-                <div>
-                  <h3 className="record-title">{baato.title}</h3>
-                  <p className="record-copy">{baato.description}</p>
-                  <p className="record-copy">{baato.systemsFocus}</p>
-                  {baato.links.length > 0 && (
-                    <div className="link-row">
-                      {baato.links.map((link) => (
-                        <a key={link.href} className="text-link" href={link.href} target="_blank" rel="noopener noreferrer">
-                          {link.label}
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section className="section">
-        <div className="site-shell section-grid">
-          <h2 className="section-label">Apps</h2>
-          <div>
-            <div className="record-list">
-              {apps.map((app) => (
-                <article key={app.title} className="record">
-                  <div className="record-meta">{app.year}</div>
-                  <div>
-                    <h3 className="record-title">{app.title}</h3>
-                    <p className="record-copy">{app.stack}</p>
-                    <p className="record-copy">{app.copy}</p>
-                    <div className="link-row">
-                      {app.links.map((link) => (
-                        <a key={link.href} className="text-link" href={link.href} target="_blank" rel="noopener noreferrer">
-                          {link.label}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   )
 }

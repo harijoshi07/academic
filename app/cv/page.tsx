@@ -3,7 +3,7 @@ import { pageMetadata } from '@/seo'
 import Link from 'next/link'
 
 export const metadata = pageMetadata(
-  `Curriculum Vitae — ${content.personal.name}`,
+  `Curriculum Vitae | ${content.personal.name}`,
   `Curriculum vitae for ${content.personal.name}.`,
   '/cv',
 )
@@ -33,7 +33,7 @@ export default function CVPage() {
       <section className="cv-section">
         <h2>Research interests</h2>
         <p className="record-copy" style={{ color: 'var(--ink)' }}>
-          Perception and local planning for small aerial robots, when the onboard computer is limited. Arrival estimation from sparse GPS, and reliable location tracking on mobile clients, when the network link drops.
+          Security and correctness of mobile and payment software: where an app&apos;s security checks are actually enforced (client or server), and whether they survive code changes and migrations, including those made by coding agents. Testing and program analysis for evolving codebases.
         </p>
       </section>
 
@@ -49,12 +49,44 @@ export default function CVPage() {
         </div>
       </section>
 
+
       <section className="cv-section">
-        <h2>Research & projects</h2>
+        <h2>Experience</h2>
+        <div>
+          <div className="cv-item">
+            <h3>Mobile Engineer · Swift Technology</h3>
+            <p className="cv-item-meta">Kathmandu, Nepal · Jul 2026 – Present</p>
+            <ul className="cv-list">
+              <li>Built a cash-in feature for a remittance app in Kotlin and Jetpack Compose that tracks ATM cash deposits in real time using polling, coroutines, and Flows.</li>
+              <li>Added security hardening to a legacy Java/XML remittance app: reverse-engineering protection, idle-session logout, screenshot prevention, VPN detection, and new-device detection.</li>
+            </ul>
+          </div>
+          <div className="cv-item">
+            <h3>Mobile Engineer · Kathmandu Living Labs</h3>
+            <p className="cv-item-meta">Kathmandu, Nepal · Apr 2025 – Apr 2026</p>
+            <ul className="cv-list">
+              <li>Built core features of the Baato Maps Android app, including navigation, search, and real-time location data visualization.</li>
+              <li>Wrote the team&apos;s Clean Architecture and MVVM guide and moved most user-facing features of a Java-to-Kotlin codebase to it.</li>
+              <li>Built the main map interface with the MapLibre SDK and improved rendering performance.</li>
+              <li>Fixed bugs and refactored components, reducing the crash rate by 30% in key user flows.</li>
+            </ul>
+          </div>
+          <div className="cv-item">
+            <h3>Android Developer Intern · Uncle Sam&apos;s Technologies</h3>
+            <p className="cv-item-meta">Remote · Aug 2024 – Sep 2024</p>
+            <ul className="cv-list">
+              <li>Integrated the Stripe Android SDK to implement a secure payment flow, and built a WebView component for embedded web content.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="cv-section">
+        <h2>Undergraduate projects</h2>
         <div>
           <div className="cv-item">
             <h3>{UAV_TITLE}</h3>
-            <p className="cv-item-meta">Capstone · 2024–2025</p>
+            <p className="cv-item-meta">Final-year project · 2024–2025</p>
             <p className="record-copy">
               Final-year major project at IOE, Thapathali Campus. Team lead of a 4-member team. Supervisor: Er. Umesh Kanta Ghimire (Head of Department).
             </p>
@@ -82,36 +114,6 @@ export default function CVPage() {
               <Link className="text-link" href="/software/transit">Write-up</Link>
               <a className="text-link" href="https://github.com/harijoshi07/public-transport-assistant-ann" target="_blank" rel="noopener noreferrer">Repository</a>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="cv-section">
-        <h2>Experience</h2>
-        <div>
-          <div className="cv-item">
-            <h3>Mobile Engineer · Swift Technology</h3>
-            <p className="cv-item-meta">Kathmandu, Nepal · Jul 2026 – Present</p>
-            <ul className="cv-list">
-              <li>Built a cash-in feature for a remittance app in Kotlin and Jetpack Compose that tracks ATM cash deposits in real time using polling, coroutines, and Flows.</li>
-              <li>Added security hardening to a legacy Java/XML remittance app: reverse-engineering protection, idle-session logout, screenshot prevention, VPN detection, and new-device detection.</li>
-            </ul>
-          </div>
-          <div className="cv-item">
-            <h3>Mobile Engineer · Kathmandu Living Labs</h3>
-            <p className="cv-item-meta">Kathmandu, Nepal · Apr 2025 – Apr 2026</p>
-            <ul className="cv-list">
-              <li>Built core features of the Baato Maps Android app, including navigation, search, and real-time location data visualization.</li>
-              <li>Built the main map interface with the MapLibre SDK and improved rendering performance.</li>
-              <li>Fixed bugs and refactored components, reducing the crash rate by 30% in key user flows.</li>
-            </ul>
-          </div>
-          <div className="cv-item">
-            <h3>Android Developer Intern · Uncle Sam&apos;s Technologies</h3>
-            <p className="cv-item-meta">Remote · Aug 2024 – Sep 2024</p>
-            <ul className="cv-list">
-              <li>Integrated the Stripe Android SDK to implement a secure payment flow, and built a WebView component for embedded web content.</li>
-            </ul>
           </div>
         </div>
       </section>
@@ -146,13 +148,13 @@ export default function CVPage() {
       <section className="cv-section">
         <h2>Technical skills</h2>
         <div>
-          <p className="record-copy"><strong>Robotics & perception:</strong> ROS / ROS 2, PX4, Pixhawk 4X, Gazebo, RGB-D sensing (Intel RealSense D435), occupancy mapping, RRT*.</p>
-          <p className="record-copy"><strong>Machine learning:</strong> Computer vision (YOLOv8, TFLite), TensorFlow / Keras, scikit-learn, OpenCV DNN, pandas, NumPy.</p>
-          <p className="record-copy"><strong>Languages:</strong> C++, Python, Kotlin, Java, Dart, C, SQL, Bash.</p>
-          <p className="record-copy"><strong>Embedded & hardware:</strong> Arduino Mega, Raspberry Pi 4B, NEO-6M GPS, SIM900 GSM, UART serial communication.</p>
+          <p className="record-copy"><strong>Languages:</strong> Kotlin, Java, Dart, Python, C++, C, SQL, Bash.</p>
           <p className="record-copy"><strong>Mobile:</strong> Android SDK, Jetpack Compose, Flutter, Kotlin Multiplatform (KMP), Compose Multiplatform (CMP), Wear OS, MapLibre SDK, Room, Retrofit.</p>
-          <p className="record-copy"><strong>Testing & DevOps:</strong> Automated Testing, CI/CD.</p>
-          <p className="record-copy"><strong>Backend (Basic):</strong> Ktor, Spring Boot, Django REST Framework, Django Channels (WebSockets).</p>
+          <p className="record-copy"><strong>Mobile security:</strong> Reverse-engineering protection, idle-session logout, screen-capture prevention, VPN and new-device detection.</p>
+          <p className="record-copy"><strong>Testing & DevOps:</strong> Automated testing, CI/CD.</p>
+          <p className="record-copy"><strong>Backend (basic):</strong> Ktor, Spring Boot, Django REST Framework, Django Channels (WebSockets).</p>
+          <p className="record-copy"><strong>Machine learning:</strong> Computer vision (YOLOv8, TFLite), TensorFlow / Keras, scikit-learn, OpenCV DNN, pandas, NumPy.</p>
+          <p className="record-copy"><strong>Robotics & embedded:</strong> ROS / ROS 2, PX4, Pixhawk 4X, Gazebo, Intel RealSense D435, Raspberry Pi 4B, Arduino Mega, GPS/GSM modules, UART.</p>
           <p className="record-copy"><strong>Systems & tools:</strong> Linux, Git.</p>
         </div>
       </section>

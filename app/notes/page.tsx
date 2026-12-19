@@ -3,7 +3,7 @@ import { pageMetadata } from '@/seo'
 import Link from 'next/link'
 
 export const metadata = pageMetadata(
-  `Notes — ${content.personal.name}`,
+  `Notes | ${content.personal.name}`,
   'Research notes, experiment logs, and reading notes.',
   '/notes',
 )

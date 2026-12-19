@@ -6,22 +6,20 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 
-Academic and research portfolio for **Hari Joshi**, focusing on vision-based autonomous robotics, embedded perception, real-time spatial computing, and mobile systems under strict computational constraints.
+Academic and research site for **Hari Joshi**, a mobile engineer working on the security of remittance apps and applying to research-based master's programs for Fall 2027.
 
 > **Live Website:** [https://harijoshi07.github.io/academic/](https://harijoshi07.github.io/academic/)  
 > **Engineering Portfolio:** [harijoshi07.github.io/portfolio/](https://harijoshi07.github.io/portfolio/)
 
 ---
 
-## 🔬 Research Focus & Themes
+## 🔬 Research Focus
 
-This site presents research investigations, systems engineering projects, and academic records centered on a core question:
+> *When code that moves money is changed, migrated, or written by a coding agent, how do we know its security checks still hold, and where are they actually enforced: in the app or on the server?*
 
-> *How can small robots and mobile devices perceive their surroundings and use live sensor data reliably when compute is limited and network links drop?*
-
-- **Autonomous aerial robotics:** onboard obstacle detection (YOLOv8 quantized through ONNX and TFLite, Intel RealSense D435 depth), occupancy mapping and RRT* planning on a Raspberry Pi 4B, with commands to a Pixhawk 4X.
-- **Embedded telemetry:** an Arduino Mega tracker (NEO-6M GPS, SIM900 GSM), a Django and Leaflet map, and a feedforward network that estimates bus arrival times.
-- **Production mobile systems:** MapLibre-based navigation, location tracking and client hardening in production Android apps.
+- **Mobile payment security:** session, device and tamper checks in a production remittance app, and which of them only hold when the server repeats them.
+- **Code migration:** a Java-to-Kotlin navigation app moved to a documented architecture, with crashes in key flows down about 30%.
+- **Undergraduate systems:** an onboard-perception quadrotor and a GPS/GSM bus tracker with a neural arrival-time model.
 
 ---
 

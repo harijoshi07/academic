@@ -3,15 +3,15 @@ import { pageMetadata } from '@/seo'
 import Link from 'next/link'
 
 export const metadata = pageMetadata(
-  `${content.personal.name} — ${content.personal.title}`,
+  `${content.personal.name} | ${content.personal.title}`,
   content.hero.support,
   '/',
 )
 
 const homeProjects = [
-  { id: 'autonomous-uav', meta: 'Major project · 2025' },
-  { id: 'public-transport-assistant', meta: 'Minor project · 2024' },
-  { id: 'production-mobile-systems', meta: 'Production Systems · 2025–Present' },
+  { id: 'remittance-security', meta: 'Swift Technology · 2026–Present' },
+  { id: 'kotlin-migration', meta: 'Kathmandu Living Labs · 2025–2026' },
+  { id: 'autonomous-uav', meta: 'Final-year project · 2025' },
 ]
 
 export default function Home() {
@@ -61,12 +61,11 @@ export default function Home() {
               ))}
             </div>
             <p className="record-copy" style={{ marginTop: '28px' }}>
-              Production work: Baato Maps at Kathmandu Living Labs, and mobile systems at Swift Technology. See the Software page.
+              Next: three planned studies on open-source Android apps, on where security checks are enforced, whether they survive a Java-to-Kotlin rewrite, and whether test suites notice when one is removed. See the research record.
             </p>
             <div className="link-row">
-              <Link className="text-link" href="/software">
-                Systems & Software Inventory
-              </Link>
+              <Link className="text-link" href="/research#directions">Research directions</Link>
+              <Link className="text-link" href="/software">Software</Link>
             </div>
           </div>
         </div>

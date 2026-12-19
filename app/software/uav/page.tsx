@@ -3,7 +3,7 @@ import { pageMetadata } from '@/seo'
 import Link from 'next/link'
 
 export const metadata = pageMetadata(
-  `${UAV_TITLE} — ${content.personal.name}`,
+  `${UAV_TITLE} | ${content.personal.name}`,
   'A quadrotor that detects obstacles with YOLOv8 and a depth camera, then replans on a Raspberry Pi.',
   '/software/uav',
 )

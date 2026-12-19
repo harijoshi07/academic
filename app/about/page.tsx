@@ -2,8 +2,8 @@ import { content } from '@/content'
 import { pageMetadata } from '@/seo'
 
 export const metadata = pageMetadata(
-  `About — ${content.personal.name}`,
-  `About ${content.personal.name} — background, interests, and education.`,
+  `About | ${content.personal.name}`,
+  `About ${content.personal.name}: background, interests, and education.`,
   '/about',
 )
 

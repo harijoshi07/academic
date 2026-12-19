@@ -3,7 +3,7 @@ import { pageMetadata } from '@/seo'
 import Link from 'next/link'
 
 export const metadata = pageMetadata(
-  `Research — ${content.personal.name}`,
+  `Research | ${content.personal.name}`,
   content.hero.thesis,
   '/research',
 )
@@ -14,10 +14,13 @@ const writeups: Record<string, string> = {
 }
 
 const recordIds = [
+  'remittance-security-investigation',
+  'kotlin-migration-investigation',
   'autonomous-uav-investigation',
   'public-transport-investigation',
-  'production-mobile-investigation',
 ]
+
+const productionIds = ['remittance-security-investigation', 'kotlin-migration-investigation']
 
 export default function ResearchPage() {
   const { hero, currentResearch, investigations, publications } = content
@@ -38,7 +41,7 @@ export default function ResearchPage() {
 
       <section className="section" id="current-work">
         <div className="site-shell section-grid">
-          <h2 className="section-label">Three systems</h2>
+          <h2 className="section-label">Work so far</h2>
           <div>
             <p className="record-copy research-home-status">{currentResearch?.status}</p>
             <div className="record-list" style={{ marginTop: '28px' }}>
@@ -59,7 +62,7 @@ export default function ResearchPage() {
                     <p className="record-copy">{inv.methodology}</p>
 
                     <p className="research-subhead">
-                      {inv.id === 'production-mobile-investigation' ? 'Outcomes' : 'What was found'}
+                      {productionIds.includes(inv.id) ? 'What I learned' : 'What was found'}
                     </p>
                     <p className="record-copy">{inv.findings}</p>
 
@@ -111,18 +114,21 @@ export default function ResearchPage() {
         </section>
       )}
 
-      <section className="section">
+      <section className="section" id="directions">
         <div className="site-shell section-grid">
           <h2 className="section-label">Research directions</h2>
           <div className="content-flow">
             <p className="record-copy">
-              <strong>State estimation on a small computer.</strong> The UAV replans around obstacles from onboard depth, but it relies on GPS for its position. I want to study how far a lightweight visual-inertial approach can replace GPS on a Raspberry Pi-class computer, and what it costs in latency. First step: record camera and flight-controller IMU data on the existing aircraft and compare a lightweight visual-inertial pipeline against the Pixhawk&apos;s GPS-based estimate.
+              Coding agents now write and migrate much of the code that ships. Writing code has become cheap, but checking it has not, and a rewrite can pass every test while losing a rule that no test states, such as &ldquo;this session must expire&rdquo; or &ldquo;this transfer limit is enforced on the server&rdquo;. These are the studies I want to do next. All three use open-source apps and public data, not employer code.
             </p>
             <p className="record-copy">
-              <strong>Arrival estimates when fixes are late.</strong> The transit model assumes the next fix arrives. I want to measure how arrival-time error grows as fixes are delayed or dropped, and whether a model that carries its uncertainty stays usable. First step: replay the corridor data with simulated dropouts and plot error against gap length.
+              <strong>Where mobile money apps enforce their checks.</strong> For device binding, idle timeouts, transfer limits and tamper detection, which are enforced by the server, which exist only in the client, and which are missing? First step: turn the checks I have implemented into a codebook, then apply it to open-source Android wallet and payment apps by reading the client code and the API it calls.
             </p>
             <p className="record-copy">
-              <strong>Reliable location tracking on mobile clients.</strong> In production Android work I handled GPS polling, offline tile caching and map-view lifecycle problems. I want to measure how these choices affect battery, latency and map smoothness on low-end phones, using an open-source app and public benchmark data rather than employer code.
+              <strong>Do security checks survive a rewrite?</strong> When Java is converted to Kotlin, by a tool or a coding agent, every reference has to become a nullable or a non-null type, and a guard can change meaning even when the tests still pass. First step: collect commits from open-source Android projects that converted Java files to Kotlin, and use differential tests to check whether input validation and session handling behave the same before and after.
+            </p>
+            <p className="record-copy">
+              <strong>Would the tests notice?</strong> Mutation testing deletes or weakens a line of code and checks whether any test fails. I want to use it to measure whether Android test suites catch the removal of a security check, which says how much a passing build should be trusted on an agent-written change. First step: run a mutation testing tool on the login and session code of an open-source Android app.
             </p>
           </div>
         </div>

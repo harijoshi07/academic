@@ -3,7 +3,7 @@ import { pageMetadata } from '@/seo'
 import Link from 'next/link'
 
 export const metadata = pageMetadata(
-  `${TRANSIT_TITLE} — ${content.personal.name}`,
+  `${TRANSIT_TITLE} | ${content.personal.name}`,
   'A Kathmandu bus tracker and arrival estimate: GPS and GSM hardware, a stored corridor map, and a small neural net.',
   '/software/transit',
 )

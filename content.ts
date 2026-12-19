@@ -102,14 +102,17 @@ export const UAV_TITLE =
 export const TRANSIT_TITLE =
   'Real-Time GPS Telemetry and Neural Network ETA Prediction for Urban Transit'
 
-export const PRODUCTION_MOBILE_TITLE =
-  'Production Mobile Systems: Navigation, Location Tracking, and Client Hardening'
+export const SECURITY_TITLE =
+  'Security Checks in a Remittance App: Where They Hold'
+
+export const MIGRATION_TITLE =
+  'Stabilizing a Java-to-Kotlin Navigation App'
 
 export const content: Content = {
   personal: {
     name: 'Hari Joshi',
     initials: 'HJ',
-    title: 'Robotics & Systems Researcher · Mobile & Embedded Systems Engineer',
+    title: 'Mobile Engineer · Security and Correctness of Payment Software',
     location: 'Kathmandu, Nepal',
     email: 'harijoshi07x@gmail.com',
     github: 'https://github.com/harijoshi07',
@@ -122,27 +125,59 @@ export const content: Content = {
   hero: {
     eyebrow: 'Kathmandu, Nepal',
     identity:
-      'Electronics engineer seeking a research-based MSc starting in 2027, on perception and navigation for small robots and mobile systems with limited compute and unreliable links.',
+      'Mobile engineer on remittance apps, applying for a research-based MSc starting in 2027 on the security and correctness of mobile and payment software.',
     thesis:
-      'How can small robots and mobile devices perceive their surroundings and use live sensor data reliably when compute is limited and network links drop?',
+      'When code that moves money is changed, migrated, or written by a coding agent, how do we know its security checks still hold, and where are they actually enforced: in the app or on the server?',
     support:
-      'Electronics engineer in Kathmandu working on onboard perception and live telemetry for small robots and mobile systems.',
+      'Mobile engineer in Kathmandu working on the security of remittance apps, and on checking that security rules survive code changes.',
   },
 
   currentResearch: {
     question:
-      'How can lightweight vision and sensor processing keep a small robot or a mobile client reliable when compute is limited and the network link drops?',
+      'Which security checks in a mobile money app does the server enforce, which exist only in the client, and which survive when the code is rewritten?',
     evidence:
-      'An aerial vision stack replanning on a Raspberry Pi, a GPS and GSM transit tracker with a neural arrival-time model, and 2+ years of production mobile engineering.',
+      'Security hardening of a production remittance app, a Java-to-Kotlin codebase moved to a new architecture with crashes down 30% in key flows, and two undergraduate systems projects.',
     status:
-      'Undergraduate research completed at IOE Thapathali Campus; production mobile engineering in Kathmandu. Preparing applications to research-based Master\'s programs in robotics and mobile systems.',
+      'Mobile engineer at Swift Technology, Kathmandu, since July 2026. Applying to research-based master\'s programs in software engineering and security for Fall 2027, with the plan of an industry career in application and payment security.',
   },
 
   investigations: [
     {
+      id: 'remittance-security-investigation',
+      title: SECURITY_TITLE,
+      context: 'Production work · Swift Technology, Kathmandu (Jul 2026–Present)',
+      question:
+        'A remittance app has to decide when to trust a session, a device and a network. Which of those checks can the app itself enforce, and which only hold if the server repeats them?',
+      methodology:
+        'For Japan Money Express, a remittance service, I built a QR-based ATM cash-in flow in Kotlin and Jetpack Compose with coroutines and StateFlow, which tracks the deposit in real time. I added protections to its older Java/XML client against reverse engineering, session hijacking after idle time, screen capture, VPN spoofing and logins from unknown devices.',
+      findings:
+        'A check placed in the app is only as strong as the app itself: anyone who repackages the APK can remove it. The checks that actually hold are the ones the server repeats.',
+      systemsFocus:
+        'Client-side hardening, session and device trust, Kotlin coroutines and StateFlow.',
+      tags: ['Android', 'Kotlin', 'Java', 'Mobile Security', 'Session Management', 'Payments'],
+      links: [],
+    },
+    {
+      id: 'kotlin-migration-investigation',
+      title: MIGRATION_TITLE,
+      context: 'Production work · Kathmandu Living Labs (Apr 2025–Apr 2026)',
+      question:
+        'A Kotlin codebase converted from Java runs, but is unstable. How do you find what the conversion left fragile, and make the code safe to keep changing?',
+      methodology:
+        'Baato Maps is a navigation app built on the MapLibre SDK. I built its navigation, search and main map view, wrote the team\'s Clean Architecture and MVVM guide, moved most user-facing features to it, and fixed lifecycle and threading leaks in the map views.',
+      findings:
+        'The crash rate in key navigation flows fell by about 30%. The fixes were in lifecycle and threading code around the map views.',
+      systemsFocus:
+        'Java-to-Kotlin migration, Clean Architecture and MVVM, coroutine scopes, MapLibre map-view lifecycle.',
+      tags: ['Kotlin', 'Java', 'Code Migration', 'MVVM', 'MapLibre SDK', 'Coroutines'],
+      links: [
+        { label: 'Portfolio', href: 'https://harijoshi07.github.io/portfolio/' },
+      ],
+    },
+    {
       id: 'autonomous-uav-investigation',
       title: UAV_TITLE,
-      context: 'Final-Year Capstone Project · Tribhuvan University, IOE Thapathali Campus (2024–2025)',
+      context: 'Final-year project · IOE Thapathali Campus, Tribhuvan University (2024–2025)',
       question:
         'How does a small quadrotor see an obstacle and change course when the only computer onboard is a Raspberry Pi?',
       methodology:
@@ -151,7 +186,7 @@ export const content: Content = {
         'On a logged flight the auto segment was 0–1 m/s (average 0.36 m/s) at about 0.9–1.5 m altitude. Early flights were limited by GPS interference from the Pi and the battery; raising the GPS module reduced it. The log is not fast flight through dense clutter, and it is not flight without GPS.',
       systemsFocus:
         'Onboard depth processing, occupancy mapping and RRT* planning on a Raspberry Pi, with UART commands to a Pixhawk 4X.',
-      tags: ['ROS', 'Computer Vision', 'Depth Sensing', 'UAV Autonomy', 'Embedded Linux', 'Python'],
+      tags: ['ROS', 'Computer Vision', 'Depth Sensing', 'Embedded Linux', 'Python'],
       links: [
         { label: 'Report', href: 'https://drive.google.com/file/d/1XXjeIgFgG1DwsJRwUCZ7RjVk2_VBTKLe/view?usp=sharing' },
         { label: 'Demo', href: 'https://drive.google.com/file/d/1MTHDK0L21io8D2WmGxGLWsQl3sj8WFYp/view?usp=sharing' },
@@ -160,7 +195,7 @@ export const content: Content = {
     {
       id: 'public-transport-investigation',
       title: TRANSIT_TITLE,
-      context: '6th-Semester Minor Project · Tribhuvan University, IOE Thapathali Campus (2024)',
+      context: 'Third-year project · IOE Thapathali Campus, Tribhuvan University (2024)',
       question:
         'How do you keep a bus position when the cellular link is intermittent, and how close can a small network get to the arrival time on a known Kathmandu corridor?',
       methodology:
@@ -176,56 +211,55 @@ export const content: Content = {
         { label: 'Demo', href: 'https://drive.google.com/file/d/1QK_E9o4nTWwKg8LO8D3vSZ7M-Gffb--v/view?usp=sharing' },
       ],
     },
+  ],
+
+  publications: [],
+
+  projects: [
+    // Production work
     {
-      id: 'production-mobile-investigation',
-      title: PRODUCTION_MOBILE_TITLE,
-      context: 'Production Systems Engineering · Kathmandu Living Labs & Swift Technology (2025–Present)',
-      question:
-        'How do production mobile clients keep navigation and location tracking working when the network is intermittent and the device is constrained?',
-      methodology:
-        'At Kathmandu Living Labs, built navigation, search and the main map view of the Baato Maps Android app with the MapLibre SDK, including offline tile caching, and fixed threading and lifecycle problems in map views. At Swift Technology, built a cash-in tracking feature for Japan Money Express in Kotlin and Jetpack Compose using polling, coroutines and Flows, and added security hardening to a legacy Java/XML client.',
-      findings:
-        'Crash rate in key flows fell by 30% at Kathmandu Living Labs through coroutine isolation and thread-safe map lifecycle cleanup.',
+      id: 'remittance-security',
+      title: SECURITY_TITLE,
+      category: 'mobile security',
+      description:
+        'Swift Technology, since July 2026. QR-based ATM cash-in for Japan Money Express in Kotlin and Jetpack Compose, and protections for its older Java client against reverse engineering, session hijacking after idle time, screen capture, VPN spoofing and logins from unknown devices.',
       systemsFocus:
-        'MapLibre SDK, Kotlin coroutines and Flow, offline tile persistence, client-side security hardening.',
-      tags: ['Android SDK', 'Jetpack Compose', 'MapLibre SDK', 'Coroutines', 'Room DB', 'Security'],
+        'Client-side hardening, session and device trust, Kotlin coroutines and StateFlow.',
+      summary:
+        'Session, device and tamper checks for a production remittance app, and what they taught me: only the checks the server repeats actually hold.',
+      tags: ['Android', 'Kotlin', 'Java', 'Mobile Security', 'Payments'],
+      status: 'Active',
+      links: [],
+    },
+    {
+      id: 'kotlin-migration',
+      title: MIGRATION_TITLE,
+      category: 'code migration',
+      description:
+        'Kathmandu Living Labs, April 2025 to April 2026. Baato Maps navigation, search and main map view on the MapLibre SDK; a Clean Architecture and MVVM guide for the team; most user-facing features of the Java-to-Kotlin codebase moved to it; crash rate in key flows down about 30%.',
+      systemsFocus:
+        'Java-to-Kotlin migration, Clean Architecture and MVVM, coroutine scopes, map-view lifecycle.',
+      summary:
+        'A Kotlin codebase converted from Java, moved to a documented architecture, with crashes in key navigation flows down about 30%.',
+      tags: ['Kotlin', 'Java', 'MVVM', 'MapLibre SDK', 'Coroutines'],
+      status: 'Archived',
       links: [
         { label: 'Portfolio', href: 'https://harijoshi07.github.io/portfolio/' },
       ],
     },
-  ],
 
-  publications: [
-    // Example placeholder — replace with your own when you have publications
-    // {
-    //   id: 'example-paper',
-    //   year: 2025,
-    //   type: 'conference',
-    //   venue: 'Conference Name',
-    //   title: 'Your Paper Title',
-    //   authors: 'Hari Joshi, Co-Author Name',
-    //   abstract: 'One-sentence summary of the paper.',
-    //   contribution: 'What this study specifically adds to the field.',
-    //   status: 'Published at Conference 2025',
-    //   links: [
-    //     { label: 'Paper', href: 'https://doi.org/...' },
-    //   ],
-    // },
-  ],
-
-  projects: [
-    // ── Academic & Robotics Projects ──
+    // Undergraduate projects
     {
       id: 'autonomous-uav',
       title: UAV_TITLE,
-      category: 'aerial robotics',
+      category: 'undergraduate project',
       description:
         'Final-year major project at IOE, Thapathali Campus. Team lead of a 4-member team. Supervisor: Er. Umesh Kanta Ghimire. F330 quadrotor (Pixhawk 4X, Raspberry Pi 4B, Intel RealSense D435) that detects obstacles with YOLOv8, quantized through ONNX and TFLite and run with OpenCV DNN, then replans with an occupancy map and RRT* on the Pi. Logged auto flight was 0–1 m/s (average 0.36 m/s) at about 0.9–1.5 m altitude.',
       systemsFocus:
         'Onboard perception and local planning on a Raspberry Pi, occupancy mapping, RRT*, UART commands to a Pixhawk 4X.',
       summary:
-        'A quadrotor that sees obstacles with a camera and a depth sensor, then replans a path on a Raspberry Pi.',
-      tags: ['ROS', 'Computer Vision', 'YOLOv8', 'Depth Sensing', 'UAV Systems', 'Pixhawk 4X', 'Embedded Linux', 'Python', 'RRT*'],
+        'A quadrotor that sees obstacles with a camera and a depth sensor, then replans its path on a Raspberry Pi with no off-board computer.',
+      tags: ['ROS', 'Computer Vision', 'YOLOv8', 'Depth Sensing', 'Pixhawk 4X', 'Embedded Linux', 'Python', 'RRT*'],
       status: 'Archived',
       links: [
         { label: 'Report', href: 'https://drive.google.com/file/d/1XXjeIgFgG1DwsJRwUCZ7RjVk2_VBTKLe/view?usp=sharing' },
@@ -235,7 +269,7 @@ export const content: Content = {
     {
       id: 'public-transport-assistant',
       title: TRANSIT_TITLE,
-      category: 'embedded iot',
+      category: 'undergraduate project',
       description:
         'Third-year minor project at IOE, Thapathali Campus. Team lead of a 4-member team. Supervisor: Er. Kiran Chandra Dahal. Arduino Mega tracker (NEO-6M GPS, SIM900 GSM) sending a fix every 30 seconds over GPRS, and a Django backend serving routes, stops and fares to a Leaflet map. The project report measured R² = 0.965 and MAPE 6.74% on a 20% test split of scaled targets.',
       systemsFocus:
@@ -250,105 +284,38 @@ export const content: Content = {
         { label: 'Demo', href: 'https://drive.google.com/file/d/1QK_E9o4nTWwKg8LO8D3vSZ7M-Gffb--v/view?usp=sharing' },
       ],
     },
-
-    // ── Industry & Systems Projects ──
-    {
-      id: 'production-mobile-systems',
-      title: PRODUCTION_MOBILE_TITLE,
-      category: 'mobile systems',
-      description:
-        '2+ years of production mobile engineering at Kathmandu Living Labs and Swift Technology: Baato Maps navigation and location tracking, ATM cash-in tracking and remittance flows, and client-side security hardening.',
-      systemsFocus:
-        'MapLibre SDK integration, Kotlin coroutines and Flow, offline tile caching, client-side security hardening.',
-      summary:
-        'Navigation, location tracking, payments, and hardened client state across 2+ years of production mobile engineering in Nepal.',
-      tags: ['Android SDK', 'Jetpack Compose', 'MapLibre SDK', 'Kotlin Coroutines', 'Flow', 'Room DB', 'Security'],
-      status: 'Active',
-      links: [
-        { label: 'Portfolio', href: 'https://harijoshi07.github.io/portfolio/' },
-      ],
-    },
-    {
-      id: 'baato-maps',
-      title: 'Baato Maps — Location Services',
-      category: 'spatial systems',
-      description:
-        'Production mapping application with real-time navigation, GPS tracking, and offline map tile caching. Built at Kathmandu Living Labs serving users across Nepal.',
-      systemsFocus:
-        'MapLibre SDK integration, real-time navigation overlays, threading and lifecycle management for map views, GPS polling architecture, offline tile persistence.',
-      tags: ['Kotlin', 'MapLibre SDK', 'Coroutines', 'Jetpack Compose', 'Room DB'],
-      status: 'Active',
-      links: [],
-    },
-    {
-      id: 'driving-license-app',
-      title: 'Driving License Exam Nepal',
-      category: 'mobile systems',
-      description:
-        'Offline-first Android app for Nepal\'s driving license exam, with study mode and exam mode for bike, scooter and car questions. Published on Google Play.',
-      systemsFocus:
-        'Offline question bank, Room persistence, Jetpack Compose UI, coroutine-backed async work.',
-      tags: ['Kotlin', 'Jetpack Compose', 'Room DB', 'Material 3', 'Offline First'],
-      status: 'Active',
-      links: [
-        { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.hari.drivinglicenseexamnepal_' },
-        { label: 'Repository', href: 'https://github.com/harijoshi07/Driving-License-Exam-App' },
-      ],
-    },
-    {
-      id: 'ipo-share',
-      title: 'IPO Share',
-      category: 'mobile systems',
-      description:
-        'Mobile IPO tracking application with dashboard, issue discovery, allotment result checking, and portfolio management.',
-      systemsFocus:
-        'REST API integration, local caching with SQLite, reactive UI state management with MVVM, network error handling.',
-      tags: ['Kotlin', 'Jetpack Compose', 'MVVM', 'SQLite', 'Retrofit'],
-      status: 'Active',
-      links: [
-        { label: 'Portfolio', href: 'https://harijoshi07.github.io/portfolio/' },
-      ],
-    },
   ],
 
-  notes: [
-    // Example placeholder — add technical writeups, reading notes, experiment logs
-    // {
-    //   slug: 'maplibre-threading-analysis',
-    //   date: '2025-06-15',
-    //   type: 'research log',
-    //   title: 'Threading Leaks in MapLibre Map Views on Android',
-    //   summary:
-    //     'Analysis of how map view lifecycle mismanagement causes frame drops during sustained navigation sessions, and a coroutine-scope restructuring that resolved it.',
-    // },
-  ],
+  notes: [],
 
   about: {
     bio: [
-      'I live in Kathmandu. In 2025 I finished a bachelor\'s in Electronics, Communication and Information Engineering at the Institute of Engineering, Thapathali Campus, Tribhuvan University.',
-      'I am applying to research-based master\'s programs in robotics and mobile systems, on perception and navigation for machines that cannot assume a large computer or a reliable link.',
+      'I live in Kathmandu and work as a mobile engineer at Swift Technology on remittance apps, where a mistake in how a session or a device is trusted can move someone\'s money. Before that I spent a year at Kathmandu Living Labs on Baato Maps, a navigation app whose codebase had been converted from Java to Kotlin.',
+      'In 2025 I finished a bachelor\'s in Electronics, Communication and Information Engineering at the Institute of Engineering, Thapathali Campus, Tribhuvan University, where I led a drone project and a bus-tracking project.',
+      'I am applying to research-based master\'s programs for Fall 2027 to study the security and correctness of mobile and payment software, especially now that coding agents write and migrate much of the code that ships. After the degree I plan to work in industry on application and payment security.',
     ],
     interests: [
-      'Perception and local planning for small aerial robots, when the onboard computer is limited',
-      'Arrival estimation from sparse GPS, and reliable location tracking on mobile clients, when the network link drops',
+      'Where a mobile app\'s security checks are actually enforced, in the client or on the server',
+      'Whether those checks survive code changes and migrations, including changes made by coding agents',
+      'Testing and program analysis for codebases that keep changing',
     ],
     education: [
       {
         year: '2026–Present',
         label: 'Swift Technology',
-        detail: 'Mobile Engineer. Japan Money Express ATM cash-in in Compose, client-side security hardening, and multi-module Flutter remittance architecture.',
+        detail: 'Mobile Engineer. Japan Money Express: QR-based ATM cash-in in Kotlin and Compose, and client-side security hardening against reverse engineering, idle-session hijacking, screen capture, VPN spoofing and unknown-device logins. Multi-module Flutter remittance architecture.',
         type: 'work',
       },
       {
         year: '2025–2026',
         label: 'Kathmandu Living Labs',
-        detail: 'Mobile Engineer. Baato Maps: navigation, search, and map rendering. Crash rate down 30% in key flows.',
+        detail: 'Mobile Engineer. Baato Maps: navigation, search and map view. Wrote the team\'s Clean Architecture and MVVM guide and moved most features of the Java-to-Kotlin codebase to it. Crash rate down 30% in key flows.',
         type: 'work',
       },
       {
         year: '2024–2025',
         label: UAV_TITLE,
-        detail: 'Final-year capstone at IOE Thapathali Campus. Onboard obstacle detection and RRT* on a Raspberry Pi. Logged flight 0–1 m/s, average 0.36 m/s.',
+        detail: 'Final-year project at IOE Thapathali Campus. Onboard obstacle detection and RRT* on a Raspberry Pi. Logged flight 0–1 m/s, average 0.36 m/s.',
         type: 'research',
       },
       {
@@ -360,7 +327,7 @@ export const content: Content = {
       {
         year: '2024',
         label: "Uncle Sam's Technologies",
-        detail: 'Android Developer Intern — Stripe SDK payment pipelines, Ktor networking, coroutine-based async state management.',
+        detail: 'Android Developer Intern. Stripe SDK payment flow, Ktor networking, coroutine-based async state.',
         type: 'work',
       },
       {
